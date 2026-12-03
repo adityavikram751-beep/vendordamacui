@@ -66,7 +66,7 @@ export default function GradingCertificatePage() {
                 s.state === "done"
                   ? "bg-ios-green text-white"
                   : s.state === "current"
-                    ? "bg-primary text-accent-light ring-4 ring-accent/20"
+                    ? "bg-[#d2ae36] text-slate-950 ring-4 ring-[#d2ae36]/25"
                     : "bg-ios-fill text-ios-tertiary"
               }`}
             >
@@ -127,7 +127,7 @@ export default function GradingCertificatePage() {
           aria-label="View certificate full screen"
         >
           <Certificate />
-          <span className="absolute top-4 right-4 sm:right-[calc(50%-360px)] inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-primary/85 backdrop-blur text-white text-[12px] font-semibold opacity-0 group-hover:opacity-100 transition-opacity">
+          <span className="absolute top-4 right-4 sm:right-[calc(50%-360px)] inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#d2ae36]/95 backdrop-blur text-slate-950 text-[12px] font-semibold opacity-0 group-hover:opacity-100 transition-opacity shadow-sm">
             <Maximize2 size={13} />
             View full screen
           </span>

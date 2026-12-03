@@ -120,33 +120,33 @@ export default function OverviewPage() {
   return (
     <>
       {/* Hero */}
-      <section className="animate-fade-up ios-card relative overflow-hidden px-5 py-4 sm:px-6">
+      <section className="animate-fade-up wallet-card relative overflow-hidden rounded-[24px] text-slate-950 px-5 py-5 sm:px-7 sm:py-6">
         <div className="flex flex-col sm:flex-row sm:items-center gap-4">
           <div className="flex items-center gap-3.5 min-w-0 flex-1">
             <div className="min-w-0">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-accent-deep">Welcome back, aditya singh</p>
-              <h1 className="text-[18px] sm:text-[20px] font-bold tracking-tight leading-snug text-ios-label truncate">
-                PARKWAY INTERNATIONAL CONTRACTING <span className="text-ios-secondary font-semibold">(L.L.C)</span>
+              <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-slate-900/75">Welcome back, aditya singh</p>
+              <h1 className="text-[19px] sm:text-[22px] font-bold tracking-tight leading-snug text-slate-950 truncate mt-0.5">
+                PARKWAY INTERNATIONAL CONTRACTING <span className="text-slate-900/65 font-semibold">(L.L.C)</span>
               </h1>
-              <span className="mt-1 inline-flex items-center gap-1.5 text-[11px] font-semibold text-[#8a4b00]">
-                <span className="w-1.5 h-1.5 rounded-full bg-ios-orange" />
+              <span className="mt-2 inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-slate-950/10 text-[11px] font-semibold text-slate-950">
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-600" />
                 Pre-Qualification - In Progress
               </span>
             </div>
           </div>
           <div className="flex items-center gap-4 shrink-0">
             <div className="w-28 sm:w-36">
-              <div className="flex justify-between text-[11px] font-semibold text-ios-secondary mb-1.5">
+              <div className="flex justify-between text-[11px] font-bold text-slate-900/80 mb-1.5">
                 <span>Overall Progress</span>
-                <span className="text-ios-label tabular-nums">100%</span>
+                <span className="text-slate-950 tabular-nums">100%</span>
               </div>
-              <div className="h-1.5 rounded-full bg-ios-fill overflow-hidden">
-                <div className="h-full w-full rounded-full bg-gradient-to-r from-accent to-accent-deep" />
+              <div className="h-1.5 rounded-full bg-slate-950/15 overflow-hidden">
+                <div className="h-full w-full rounded-full bg-slate-950" />
               </div>
             </div>
             <Link
               href="/pre-qualification/submission"
-              className="ios-press btn-gold inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-[14px] font-semibold whitespace-nowrap"
+              className="ios-press bg-slate-950 hover:bg-slate-900 text-white inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full text-[13px] font-semibold whitespace-nowrap shadow-md transition-colors"
             >
               Continue Assessment
               <ArrowRight size={15} />
@@ -184,10 +184,10 @@ export default function OverviewPage() {
               aria-selected={tab === t.id}
               onClick={() => setTab(t.id)}
               className={`ios-press inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-[13px] font-semibold whitespace-nowrap cursor-pointer transition-colors ${
-                tab === t.id ? "bg-white text-ios-label shadow-[0_2px_8px_rgba(0,0,0,0.1)]" : "text-ios-secondary hover:text-ios-label"
+                tab === t.id ? "bg-[#d2ae36] text-slate-950 shadow-sm" : "text-ios-secondary hover:text-ios-label hover:bg-white/60"
               }`}
             >
-              <t.icon size={15} className={tab === t.id ? "text-accent-deep" : ""} />
+              <t.icon size={15} className={tab === t.id ? "text-slate-950" : ""} />
               {t.label}
             </button>
           ))}

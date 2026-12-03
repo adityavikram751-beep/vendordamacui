@@ -283,7 +283,7 @@ export default function SubmissionPage() {
           <section className="ios-card overflow-hidden">
             <div className="px-5 sm:px-6 py-4 hairline-b flex flex-wrap items-center justify-between gap-3">
               <div className="flex items-center gap-3">
-                <span className="w-8 h-8 rounded-full bg-primary text-white text-[14px] font-semibold flex items-center justify-center">
+                <span className="w-8 h-8 rounded-full bg-[#d2ae36] text-slate-950 text-[14px] font-bold flex items-center justify-center shadow-2xs">
                   {stage + 1}
                 </span>
                 <h2 className="text-[19px] font-semibold tracking-tight">{current.title}</h2>

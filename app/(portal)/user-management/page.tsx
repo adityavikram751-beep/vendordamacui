@@ -40,6 +40,7 @@ export default function UserManagementPage() {
   ]);
   const [teams, setTeams] = useState([{ name: "Company administrators", members: ["aditya singh"] }]);
   const [teamName, setTeamName] = useState("");
+  const [activeTab, setActiveTab] = useState<"members" | "invite" | "teams">("members");
 
   const canInvite = first.trim() && last.trim() && /\S+@\S+\.\S+/.test(email);
 
@@ -74,6 +75,56 @@ export default function UserManagementPage() {
         }
       />
 
+      {/* Gold Summary Strip */}
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+        {[
+          { label: "Total members", value: members.length },
+          { label: "Active", value: members.filter((m) => m.status === "Active").length },
+          { label: "Teams", value: teams.length },
+          { label: "Your role", value: "Owner" },
+        ].map((stat) => (
+          <div
+            key={stat.label}
+            className="ios-card !rounded-[18px] px-4 py-3.5 flex flex-col justify-between border border-white/80"
+          >
+            <span className="text-[11px] font-semibold uppercase tracking-wider text-ios-secondary">
+              {stat.label}
+            </span>
+            <span className="text-[20px] font-bold text-ios-label mt-1 tabular-nums">
+              {stat.value}
+            </span>
+          </div>
+        ))}
+      </div>
+
+      {/* Segmented Tabs */}
+      <div className="overflow-x-auto pb-1 no-scrollbar">
+        <div className="inline-flex items-center gap-1 p-1.5 rounded-2xl bg-white/55 backdrop-blur-md border border-white/80 shadow-[0_2px_10px_rgba(15,23,42,0.04)]">
+          {[
+            { id: "members", label: `Members (${members.length})` },
+            { id: "invite", label: "Invite someone" },
+            { id: "teams", label: `Teams (${teams.length})` },
+          ].map((tab) => {
+            const isActive = activeTab === tab.id;
+            return (
+              <button
+                key={tab.id}
+                type="button"
+                onClick={() => setActiveTab(tab.id as "members" | "invite" | "teams")}
+                className={`shrink-0 px-4 py-2 rounded-xl text-[13px] font-semibold transition-all cursor-pointer ${
+                  isActive
+                    ? "bg-[#d2ae36] text-slate-950 shadow-sm"
+                    : "text-ios-secondary hover:text-ios-label hover:bg-white/60"
+                }`}
+              >
+                {tab.label}
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      {activeTab === "invite" && (
       <Section icon={UserPlus} tint="bg-ios-blue" title="Invite someone" delay={60}>
         <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-[1fr_1fr_1.3fr_1fr_auto] gap-3">
           <TextInput placeholder="First name" value={first} onChange={(e) => setFirst(e.target.value)} />
@@ -99,7 +150,9 @@ export default function UserManagementPage() {
           <span>{ROLES[role]}</span>
         </p>
       </Section>
+      )}
 
+      {activeTab === "members" && (
       <section className="animate-fade-up ios-card overflow-hidden" style={{ animationDelay: "100ms" }}>
         <div className="hidden md:grid grid-cols-[2fr_1fr_1fr_1fr] gap-4 px-6 py-3 text-[12px] font-semibold uppercase tracking-[0.06em] text-ios-secondary hairline-b">
           <span>Person</span>
@@ -114,7 +167,7 @@ export default function UserManagementPage() {
               className="grid grid-cols-[1fr_auto] md:grid-cols-[2fr_1fr_1fr_1fr] items-center gap-x-4 gap-y-1 px-5 sm:px-6 py-3.5"
             >
               <div className="flex items-center gap-3 min-w-0">
-                <span className="w-10 h-10 shrink-0 rounded-full bg-gradient-to-br from-primary-2 to-primary text-accent-light text-[13px] font-semibold flex items-center justify-center">
+                <span className="w-10 h-10 shrink-0 rounded-full bg-[#d2ae36] text-slate-950 text-[13px] font-bold flex items-center justify-center shadow-2xs">
                   {initials(m.name)}
                 </span>
                 <div className="min-w-0">
@@ -137,7 +190,9 @@ export default function UserManagementPage() {
           ))}
         </ul>
       </section>
+      )}
 
+      {activeTab === "teams" && (
       <Section
         icon={Users}
         tint="bg-ios-indigo"
@@ -191,6 +246,7 @@ export default function UserManagementPage() {
           </SecondaryButton>
         </div>
       </Section>
+      )}
     </>
   );
 }
