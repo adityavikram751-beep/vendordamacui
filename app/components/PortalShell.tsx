@@ -140,7 +140,7 @@ export default function PortalShell({ children }: { children: ReactNode }) {
 
           <div className="flex-1 overflow-y-auto ios-scroll px-3.5 pt-5 pb-4">
             {/* Account card */}
-            <div className={`ios-card !rounded-[16px] mb-4 flex items-center gap-3 p-3 ${collapsed ? "lg:p-1.5 lg:justify-center" : ""}`}>
+            <div className={`ios-card !rounded-[16px] mb-4 flex items-center gap-3 p-3 ${collapsed ? "lg:p-1.5 lg:justify-center" : "lg:mr-4"}`}>
               <div className="w-11 h-11 shrink-0 rounded-full bg-gradient-to-br from-primary-2 to-primary text-accent-light font-semibold text-[15px] flex items-center justify-center ring-2 ring-accent/40">
                 AS
               </div>
