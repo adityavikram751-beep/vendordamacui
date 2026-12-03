@@ -118,7 +118,7 @@ export default function OverviewPage() {
               PA
             </span>
             <div className="min-w-0">
-              <p className="text-[12px] font-semibold uppercase tracking-[0.16em] text-white/55">Welcome back, Bholu singh</p>
+              <p className="text-[12px] font-semibold uppercase tracking-[0.16em] text-white/55">Welcome back, aditya singh</p>
               <h1 className="mt-1 text-[22px] sm:text-[28px] font-semibold tracking-tight leading-tight">
                 <span className="sheen-text">PARKWAY</span> International Contracting{" "}
                 <span className="text-white/50 font-normal">(L.L.C)</span>

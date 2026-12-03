@@ -30,7 +30,7 @@ export default function UserManagementPage() {
   const [role, setRole] = useState("Administrator");
   const [members, setMembers] = useState<Member[]>([
     {
-      name: "Bholu singh",
+      name: "aditya singh",
       email: "lokesh.singh@sustaininsight.com",
       role: "Owner",
       status: "Active",
@@ -38,7 +38,7 @@ export default function UserManagementPage() {
       you: true,
     },
   ]);
-  const [teams, setTeams] = useState([{ name: "Company administrators", members: ["Bholu singh"] }]);
+  const [teams, setTeams] = useState([{ name: "Company administrators", members: ["aditya singh"] }]);
   const [teamName, setTeamName] = useState("");
 
   const canInvite = first.trim() && last.trim() && /\S+@\S+\.\S+/.test(email);

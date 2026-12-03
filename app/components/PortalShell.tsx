@@ -142,10 +142,10 @@ export default function PortalShell({ children }: { children: ReactNode }) {
             {/* Account card */}
             <div className={`ios-card !rounded-[16px] mb-4 flex items-center gap-3 p-3 ${collapsed ? "lg:p-1.5 lg:justify-center" : ""}`}>
               <div className="w-11 h-11 shrink-0 rounded-full bg-gradient-to-br from-primary-2 to-primary text-accent-light font-semibold text-[15px] flex items-center justify-center ring-2 ring-accent/40">
-                BS
+                AS
               </div>
               <div className={`min-w-0 flex-1 ${hideWhenCollapsed}`}>
-                <p className="text-[15px] font-semibold text-ios-label leading-tight truncate">Bholu singh</p>
+                <p className="text-[15px] font-semibold text-ios-label leading-tight truncate">aditya singh</p>
                 <p className="text-[12px] text-ios-secondary truncate">Main / General Contracting</p>
               </div>
               <button
@@ -318,9 +318,9 @@ export default function PortalShell({ children }: { children: ReactNode }) {
                   className="ios-press flex items-center gap-2 pl-1 pr-2.5 sm:pr-3 py-1 rounded-full bg-ios-fill hover:bg-ios-bg-2 cursor-pointer"
                 >
                   <span className="w-7 h-7 rounded-full bg-primary text-accent-light font-semibold text-[11px] flex items-center justify-center">
-                    BS
+                    AS
                   </span>
-                  <span className="hidden sm:block text-[13px] font-semibold text-ios-label">Bholu singh</span>
+                  <span className="hidden sm:block text-[13px] font-semibold text-ios-label">aditya singh</span>
                   <ChevronDown size={14} className={`text-ios-secondary transition-transform ${profileMenuOpen ? "rotate-180" : ""}`} />
                 </button>
 
@@ -328,10 +328,10 @@ export default function PortalShell({ children }: { children: ReactNode }) {
                   <div className="animate-pop-in origin-top-right absolute right-0 mt-2.5 w-64 ios-sheet rounded-[18px] overflow-hidden">
                     <div className="px-4 py-3.5 flex items-center gap-3 hairline-b">
                       <span className="w-10 h-10 rounded-full bg-primary text-accent-light font-semibold text-[14px] flex items-center justify-center">
-                        BS
+                        AS
                       </span>
                       <div className="min-w-0">
-                        <p className="text-[15px] font-semibold text-ios-label">Bholu singh</p>
+                        <p className="text-[15px] font-semibold text-ios-label">aditya singh</p>
                         <p className="text-[12px] text-ios-secondary truncate">lokesh.singh@sustaininsight.com</p>
                       </div>
                     </div>

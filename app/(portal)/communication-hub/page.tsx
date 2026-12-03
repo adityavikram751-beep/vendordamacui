@@ -24,8 +24,8 @@ const INITIAL: Thread[] = [
     id: 1,
     subject: "RE: Supplier pre-qualification - PARKWAY INTERNATIONAL CONTRACTING (L.L.C) | Document Requirement",
     preview:
-      "Dear Bholu singh, I am following up on my email of 30 November 2026 regarding the pre-qualification documents for PARKWAY INTERNATIONAL CONTRACTING (L.L.C).",
-    body: `Dear Bholu singh,
+      "Dear aditya singh, I am following up on my email of 30 November 2026 regarding the pre-qualification documents for PARKWAY INTERNATIONAL CONTRACTING (L.L.C).",
+    body: `Dear aditya singh,
 
 I am following up on my email of 30 November 2026 regarding the pre-qualification documents for PARKWAY INTERNATIONAL CONTRACTING (L.L.C).
 
@@ -48,8 +48,8 @@ SustainInsight · +971 50 000 0000 · superadmin@si.dev`,
     id: 2,
     subject: "DAMAC Contractor Pre-Qualification - PARKWAY INTERNATIONAL CONTRACTING (L.L.C) | Documents required",
     preview:
-      "Dear Bholu singh, I hope this message finds you well. As part of our ongoing contractor evaluation and grading process, we are in the process of updating our records…",
-    body: `Dear Bholu singh,
+      "Dear aditya singh, I hope this message finds you well. As part of our ongoing contractor evaluation and grading process, we are in the process of updating our records…",
+    body: `Dear aditya singh,
 
 I hope this message finds you well. As part of our ongoing contractor evaluation and grading process, we are in the process of updating our records and would be grateful if you could share the documents listed under "Required documents" in this portal.
 

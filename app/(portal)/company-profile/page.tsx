@@ -652,7 +652,7 @@ export default function CompanyProfilePage() {
         <Section icon={User} tint="bg-ios-blue" title="Contact & company size" delay={260}>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-x-5 gap-y-4">
             <Field label="Contact person name">
-              <TextInput type="text" defaultValue="Bholu singh" />
+              <TextInput type="text" defaultValue="aditya singh" />
             </Field>
             <Field label="Designation">
               <TextInput type="text" placeholder="Enter designation" />
