@@ -83,8 +83,6 @@ export default function UserManagementPage() {
             placeholder="Work email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            icon={Mail}
-            iconLeft
           />
           <SelectInput value={role} onChange={(e) => setRole(e.target.value)}>
             {Object.keys(ROLES).map((r) => (
