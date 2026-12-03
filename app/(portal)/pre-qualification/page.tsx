@@ -31,7 +31,7 @@ import { IconTile, Section, Pill } from "../../components/ui";
 
 const STATS: { label: string; value: string; sub: string; icon: LucideIcon; tint: string }[] = [
   { label: "Completion", value: "100%", sub: "of assessment", icon: Gauge, tint: "bg-ios-blue" },
-  { label: "Pre-qualification status", value: "Pre-Qualification - In Progress", sub: "", icon: Activity, tint: "bg-ios-indigo" },
+  { label: "Pre-qualification status", value: "In Progress", sub: "Pre-Qualification", icon: Activity, tint: "bg-ios-indigo" },
   { label: "Score", value: "59/100", sub: "Awaiting review", icon: Award, tint: "bg-ios-green" },
   { label: "Documents", value: "21", sub: "uploaded", icon: FolderCheck, tint: "bg-ios-orange" },
 ];
@@ -102,7 +102,16 @@ const CATEGORIES: { title: string; desc: string; icon: LucideIcon; tint: string 
   { title: "Sustainability, ICV & Emiratisation", desc: "ICV, Emiratisation and green-building delivery", icon: Leaf, tint: "bg-ios-green" },
 ];
 
+type TabId = "stand" | "docs" | "match" | "cats";
+const TABS: { id: TabId; label: string; icon: LucideIcon }[] = [
+  { id: "stand", label: "Where you stand", icon: CalendarClock },
+  { id: "docs", label: "Your documents", icon: FileWarning },
+  { id: "match", label: "What you can be invited to", icon: Target },
+  { id: "cats", label: "Assessment Categories", icon: Layers },
+];
+
 export default function OverviewPage() {
+  const [tab, setTab] = useState<TabId>("stand");
   const [showAllReplace, setShowAllReplace] = useState(false);
   const [showAllExpiring, setShowAllExpiring] = useState(false);
   const replaceList = showAllReplace ? NEEDS_REPLACING : NEEDS_REPLACING.slice(0, 5);
@@ -111,57 +120,82 @@ export default function OverviewPage() {
   return (
     <>
       {/* Hero */}
-      <div className="animate-fade-up wallet-card relative overflow-hidden rounded-[26px] text-white p-6 sm:p-8">
-        <div className="relative flex flex-col md:flex-row md:items-center justify-between gap-5">
-          <div className="flex items-center gap-4 min-w-0">
-            <span className="w-14 h-14 shrink-0 rounded-[16px] bg-white/10 ring-[0.5px] ring-white/20 flex items-center justify-center text-[18px] font-semibold text-accent-light">
-              PA
-            </span>
+      <section className="animate-fade-up ios-card relative overflow-hidden px-5 py-4 sm:px-6">
+        <div className="flex flex-col sm:flex-row sm:items-center gap-4">
+          <div className="flex items-center gap-3.5 min-w-0 flex-1">
             <div className="min-w-0">
-              <p className="text-[12px] font-semibold uppercase tracking-[0.16em] text-white/55">Welcome back, aditya singh</p>
-              <h1 className="mt-1 text-[22px] sm:text-[28px] font-semibold tracking-tight leading-tight">
-                <span className="sheen-text">PARKWAY</span> International Contracting{" "}
-                <span className="text-white/50 font-normal">(L.L.C)</span>
+              <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-accent-deep">Welcome back, aditya singh</p>
+              <h1 className="text-[18px] sm:text-[20px] font-bold tracking-tight leading-snug text-ios-label truncate">
+                PARKWAY INTERNATIONAL CONTRACTING <span className="text-ios-secondary font-semibold">(L.L.C)</span>
               </h1>
-              <span className="mt-2 inline-flex items-center gap-1.5 text-[12px] font-semibold px-2.5 py-1 rounded-full bg-accent/20 text-accent-light">
-                <span className="w-1.5 h-1.5 rounded-full bg-accent-light" />
+              <span className="mt-1 inline-flex items-center gap-1.5 text-[11px] font-semibold text-[#8a4b00]">
+                <span className="w-1.5 h-1.5 rounded-full bg-ios-orange" />
                 Pre-Qualification - In Progress
               </span>
             </div>
           </div>
-          <Link
-            href="/pre-qualification/submission"
-            className="ios-press btn-gold self-start md:self-auto inline-flex items-center gap-2 px-5 py-3 rounded-full text-[15px] font-semibold"
-          >
-            Continue Assessment
-            <ArrowRight size={16} />
-          </Link>
-        </div>
-        <div className="relative mt-7">
-          <div className="flex items-center justify-between text-[13px] mb-2">
-            <span className="text-white/60">Overall Progress</span>
-            <span className="font-semibold tabular-nums">100%</span>
+          <div className="flex items-center gap-4 shrink-0">
+            <div className="w-28 sm:w-36">
+              <div className="flex justify-between text-[11px] font-semibold text-ios-secondary mb-1.5">
+                <span>Overall Progress</span>
+                <span className="text-ios-label tabular-nums">100%</span>
+              </div>
+              <div className="h-1.5 rounded-full bg-ios-fill overflow-hidden">
+                <div className="h-full w-full rounded-full bg-gradient-to-r from-accent to-accent-deep" />
+              </div>
+            </div>
+            <Link
+              href="/pre-qualification/submission"
+              className="ios-press btn-gold inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-[14px] font-semibold whitespace-nowrap"
+            >
+              Continue Assessment
+              <ArrowRight size={15} />
+            </Link>
           </div>
-          <div className="h-2 rounded-full bg-white/10 overflow-hidden">
-            <div className="h-full w-full rounded-full bg-gradient-to-r from-accent to-accent-light" />
-          </div>
         </div>
-      </div>
+      </section>
 
       {/* Stats */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 animate-fade-up" style={{ animationDelay: "60ms" }}>
+      <div
+        className="animate-fade-up ios-card grid grid-cols-2 lg:grid-cols-4 divide-ios-separator lg:divide-x [&>*:nth-child(-n+2)]:border-b lg:[&>*]:!border-b-0 [&>*]:border-ios-separator [&>*:nth-child(odd)]:border-r lg:[&>*:nth-child(odd)]:border-r-0"
+        style={{ animationDelay: "60ms" }}
+      >
         {STATS.map((s) => (
-          <div key={s.label} className="ios-card p-4 sm:p-5">
-            <div className="flex items-center gap-2.5 mb-3">
-              <IconTile icon={s.icon} tint={s.tint} size="sm" />
-              <span className="text-[12px] font-semibold uppercase tracking-[0.06em] text-ios-secondary">{s.label}</span>
+          <div key={s.label} className="flex items-center gap-3 px-4 py-3.5 min-w-0">
+            <IconTile icon={s.icon} tint={s.tint} />
+            <div className="min-w-0">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.06em] text-ios-secondary truncate">{s.label}</p>
+              <p className="text-[17px] font-bold tracking-tight tabular-nums leading-tight truncate">
+                {s.value} <span className="text-[12px] font-medium text-ios-secondary">{s.sub}</span>
+              </p>
             </div>
-            <p className="text-[24px] sm:text-[28px] font-bold tracking-tight tabular-nums leading-none truncate">{s.value}</p>
-            <p className="text-[13px] text-ios-secondary mt-1.5">{s.sub}</p>
           </div>
         ))}
       </div>
 
+      {/* Tabs */}
+      <div className="animate-fade-up overflow-x-auto -mx-1 px-1 pb-1" style={{ animationDelay: "80ms" }}>
+        <div role="tablist" className="inline-flex gap-1 p-1 rounded-full bg-ios-fill">
+          {TABS.map((t) => (
+            <button
+              key={t.id}
+              type="button"
+              role="tab"
+              aria-selected={tab === t.id}
+              onClick={() => setTab(t.id)}
+              className={`ios-press inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-[13px] font-semibold whitespace-nowrap cursor-pointer transition-colors ${
+                tab === t.id ? "bg-white text-ios-label shadow-[0_2px_8px_rgba(0,0,0,0.1)]" : "text-ios-secondary hover:text-ios-label"
+              }`}
+            >
+              <t.icon size={15} className={tab === t.id ? "text-accent-deep" : ""} />
+              {t.label}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {tab === "stand" && (
+        <>
       {/* Where you stand */}
       <Section icon={CalendarClock} tint="bg-ios-teal" title="Where you stand" delay={100}>
         <div className="grid grid-cols-1 lg:grid-cols-[1fr_1.4fr] gap-6">
@@ -197,7 +231,11 @@ export default function OverviewPage() {
           </div>
         </div>
       </Section>
+        </>
+      )}
 
+      {tab === "docs" && (
+        <>
       {/* Documents */}
       <Section
         icon={FileWarning}
@@ -263,7 +301,11 @@ export default function OverviewPage() {
           </div>
         </div>
       </Section>
+        </>
+      )}
 
+      {tab === "match" && (
+        <>
       {/* Matching */}
       <Section
         icon={Target}
@@ -285,7 +327,11 @@ export default function OverviewPage() {
           ))}
         </ul>
       </Section>
+        </>
+      )}
 
+      {tab === "cats" && (
+        <>
       {/* Categories */}
       <section className="animate-fade-up" style={{ animationDelay: "220ms" }}>
         <div className="flex items-end justify-between px-1 mb-3">
@@ -315,6 +361,8 @@ export default function OverviewPage() {
           ))}
         </div>
       </section>
+        </>
+      )}
     </>
   );
 }

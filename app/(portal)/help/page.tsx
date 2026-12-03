@@ -153,14 +153,14 @@ export default function HelpPage() {
       ))}
 
       {/* Help requests */}
-      <div className="animate-fade-up wallet-card relative overflow-hidden rounded-[24px] text-white p-6 sm:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="animate-fade-up wallet-card relative overflow-hidden rounded-[24px] text-slate-950 p-6 sm:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="flex items-start gap-4">
-          <span className="w-11 h-11 rounded-[12px] bg-white/10 ring-[0.5px] ring-white/20 flex items-center justify-center text-accent-light shrink-0">
+          <span className="w-11 h-11 rounded-[12px] bg-[#0b0b0c] flex items-center justify-center text-[#f3e3a3] shrink-0">
             <LifeBuoy size={22} />
           </span>
           <div>
             <p className="text-[17px] font-semibold">Help requests</p>
-            <p className="text-[14px] text-white/60 mt-0.5">
+            <p className="text-[14px] text-slate-900/80 mt-0.5">
               Ask the review team for help. Each request gets a reference and you are told by email when they reply.
             </p>
           </div>
@@ -168,7 +168,7 @@ export default function HelpPage() {
         <button
           type="button"
           onClick={() => setRequestOpen(true)}
-          className="ios-press btn-gold shrink-0 px-5 py-2.5 rounded-full text-[15px] font-semibold cursor-pointer"
+          className="ios-press bg-[#0b0b0c] text-[#f3e3a3] shadow-[0_8px_20px_rgba(0,0,0,0.25)] hover:bg-black shrink-0 px-5 py-2.5 rounded-full text-[15px] font-semibold cursor-pointer"
         >
           Raise a request
         </button>
